@@ -100,7 +100,7 @@ function App() {
         <div className="hero-copy">
           <div className="eyebrow"><span className="dash"/> A free global community</div>
           <h1>Someone has been where you’re going.</h1>
-          <p>Share the steps you take toward your goals and talk with a community moving alongside you.</p>
+          <p>Motion is where the ones on the way meet the ones ahead. You don’t need to have it all figured out. You just need to keep moving.</p>
           <div className="hero-actions"><button className="button" onClick={() => open()}>Join the free community <span aria-hidden="true">↗</span></button>
           </div>
           <div className="free-note"><span className="dot"/> Free to join. Free forever.</div>
@@ -117,12 +117,12 @@ function App() {
       </section>
       <section className="how" id="how">
         <div className="shell how-inner">
-          <div className="section-intro"><span className="eyebrow">How it works</span><h2>Make progress together.</h2></div>
+          <div className="section-intro"><span className="eyebrow">What we’re building</span><h2>Move forward together.</h2><p>Everyone is working toward something: a business, a skill, a better life. Motion is a place to learn from people who have been where you’re going, share your progress and help the next person along.</p></div>
           <div className="features">
-            <article><span className="step-number">01</span><div><h3>Set your goal</h3><p>Tell the community what you’re working toward.</p></div></article>
-            <article><span className="step-number">02</span><div><h3>Share a daily step</h3><p>Post a small or big piece of progress on the Motion Wall.</p></div></article>
-            <article><span className="step-number">03</span><div><h3>Move with others</h3><p>See member updates and talk in community Chat.</p></div></article>
-            <article><span className="step-number">04</span><div><h3>See your consistency</h3><p>Follow your streak and opt in to the Motion List after three days.</p></div></article>
+            <article><span className="step-number">01</span><div><h3>Meet</h3><p>Find people a few steps ahead of you, by goal, field and city.</p></div></article>
+            <article><span className="step-number">02</span><div><h3>Ask</h3><p>Share the challenge you’re stuck on and hear from people who have faced it.</p></div></article>
+            <article><span className="step-number">03</span><div><h3>Track</h3><p>Write down your goal, daily steps and setbacks on the Motion Wall. See how far you’ve come.</p></div></article>
+            <article><span className="step-number">04</span><div><h3>Pass it on</h3><p>When you’ve learned something, help the next person with their question.</p></div></article>
           </div>
         </div>
       </section>
