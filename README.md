@@ -47,6 +47,19 @@ Until the database is configured, the Vercel signup and answer endpoints return 
 
 Run `npm test` for validation and moderation tests. Run `npm run build` to check the production frontend build.
 
+## Member community
+
+The community at `/community` has two spaces, Wall and Chat. Members sign in by email, complete a profile with their goal, and share one daily update. The Wall includes a personal calendar, streak milestones and an opt-in Motion List for members with at least three consecutive days of updates. The list is alphabetical. Chat is a shared member conversation and refreshes every 15 seconds. Check-in dates use UTC.
+
+### Set up member sign-in
+
+1. In Supabase, enable email authentication and run `supabase/schema.sql` in the SQL editor. The schema creates the community tables and restricts access to signed-in members.
+2. In Authentication settings, set the site URL to your production domain and add `https://gshmotion.vercel.app/community` to the allowed redirect URLs. Add `http://localhost:3000/community` for development.
+3. In Vercel, set `VITE_SUPABASE_URL` to the project URL and `VITE_SUPABASE_ANON_KEY` to the project’s publishable or anon key. Redeploy after changing these values. These values are public by design. Keep the service role key server-side.
+4. Test sign-in with two email accounts, post a daily update and send a chat message. Configure a production email provider in Supabase for reliable sign-in delivery.
+
+For local development, put the two public values in a private `.env.local` file before starting Vite. Without them the community page displays a setup message.
+
 ## Privacy
 
 The database contains names, emails, countries, roles, consent timestamps and optional answers. Keep it private. Agree on a retention and deletion process before collecting real signups. Review answers for personal information before publishing them.

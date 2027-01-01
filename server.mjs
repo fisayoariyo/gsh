@@ -56,7 +56,7 @@ const server = http.createServer(async (req,res) => {
     if (path.startsWith('/api/')) return json(res,404,{error:'Not found.'});
     if (vite) return vite.middlewares(req,res);
     if (req.method !== 'GET' && req.method !== 'HEAD') {res.writeHead(405); return res.end();}
-    const page = ['/', '/founding', '/founding/'].includes(path) ? '/index.html' : path;
+    const page = ['/', '/founding', '/founding/', '/community', '/community/'].includes(path) ? '/index.html' : path;
     const file = resolve(root, '.' + decodeURIComponent(page));
     if (!file.startsWith(root + '\\') && !file.startsWith(root + '/')) {res.writeHead(403); return res.end();}
     if (!(await stat(file)).isFile()) {res.writeHead(404); return res.end();}

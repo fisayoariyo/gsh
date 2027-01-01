@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import Globe from './Globe';
+import MotionFigure from './MotionFigure';
+import Community from './Community';
 import './style.css';
 
 const initialPrompt = 'What are you working towards this month?';
@@ -72,9 +73,10 @@ function Signup({dialog, setDialog, intent, prompt}) {
 }
 
 function App() {
+  const isCommunity = window.location.pathname.replace(/\/$/, '') === '/community';
   const isFounding = window.location.pathname.replace(/\/$/, '') === '/founding';
   useEffect(() => {
-    document.title = isFounding ? 'Founding community | Motion' : 'Motion — A free community for your journey';
+    document.title = isCommunity ? 'Community | Motion' : isFounding ? 'Founding community | Motion' : 'Motion — A free community for your journey';
   }, [isFounding]);
   const [dialog, setDialog] = useState(false);
   const [intent, setIntent] = useState('join');
@@ -89,33 +91,34 @@ function App() {
   return <>
     <header id="top">
       <div className="nav shell"><Logo/>
-        <nav aria-label="Main navigation"><a href="/#how">How it works</a><a href="/founding" aria-current={isFounding ? 'page' : undefined}>Founding community</a></nav>
+        <nav aria-label="Main navigation"><a href="/#how">How it works</a><a href="/community" aria-current={isCommunity ? 'page' : undefined}>Community</a><a href="/founding">Founding community</a></nav>
         <button className="button nav-button" onClick={() => open()}>Join Motion <span aria-hidden="true">↗</span></button>
       </div>
     </header>
     <main>
-      {!isFounding && <>
+      {!isFounding && !isCommunity && <>
       <section className="hero shell">
         <div className="hero-copy">
           <div className="eyebrow"><span className="dash"/> A free global community</div>
           <h1>A <em>moving</em> man will surely meet his <em>luck</em>.</h1>
-          <p>Meet people a few steps ahead. Ask the questions you’re stuck on and share what you’ve learned along the way.</p>
+          <p>Share the steps you take toward your goals and talk with a community moving alongside you.</p>
           <div className="hero-actions"><button className="button" onClick={() => open()}>Join the free community <span aria-hidden="true">↗</span></button>
           </div>
           <div className="free-note"><span className="dot"/> Free to join. Free forever.</div>
         </div>
-        <div className="hero-art"><Globe/><span className="art-caption">Different places. Shared journeys.</span></div>
+        <div className="hero-art"><MotionFigure/><span className="art-caption">Every step counts.</span></div>
       </section>
       <section className="how" id="how">
         <div className="shell how-inner">
-          <div className="section-intro"><span className="eyebrow">How it works</span><h2>Two ways to move forward.</h2></div>
+          <div className="section-intro"><span className="eyebrow">How it works</span><h2>Two spaces to move forward.</h2></div>
           <div className="features">
-            <article><div className="icon"><Icon name="meet"/></div><div><h3>Meet</h3><p>Find members and mentors who understand your goals and have experience to share.</p></div></article>
-            <article><div className="icon"><Icon name="ask"/></div><div><h3>Ask</h3><p>Share a specific challenge and learn from people who have worked through it.</p></div></article>
+            <article><div className="icon"><Icon name="meet"/></div><div><h3>Motion Wall</h3><p>Share daily progress, see what others are working toward and celebrate consistency.</p></div></article>
+            <article><div className="icon"><Icon name="ask"/></div><div><h3>Chat</h3><p>Talk with other members and encourage each other along the way.</p></div></article>
           </div>
         </div>
       </section>
       </>}
+      {isCommunity && <Community/>}
       {isFounding && <>
       <section className="founding-intro shell">
         <span className="eyebrow"><span className="dash"/> Free forever</span>
@@ -143,7 +146,7 @@ function App() {
         <a href="https://www.instagram.com/gshmotion/" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a href="https://x.com/gshmotion" target="_blank" rel="noopener noreferrer">X</a>
       </div>
-      <div className="footer-contact"><a href="/founding">Founding community</a><a href="mailto:motiongsh@gmail.com">Email us</a></div>
+      <div className="footer-contact"><a href="/community">Community</a><a href="/founding">Founding community</a><a href="mailto:motiongsh@gmail.com">Email us</a></div>
       <small>© {new Date().getFullYear()} Motion</small>
     </div></footer>
     <Signup dialog={dialog} setDialog={setDialog} intent={intent} prompt={prompt}/>

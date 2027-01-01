@@ -3,7 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "engines": {"node": ">=22.13.0"},
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "dev": "node --watch server.mjs --dev",
     "build": "vite build",
@@ -11,6 +13,12 @@
     "test": "node --test tests/*.test.mjs",
     "review": "node scripts/review.mjs"
   },
-  "dependencies": {"react": "^19.1.0", "react-dom": "^19.1.0"},
-  "devDependencies": {"vite": "^7.1.0"}
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0"
+  }
 }
