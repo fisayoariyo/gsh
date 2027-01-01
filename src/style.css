@@ -38,10 +38,11 @@ h1 em{color:var(--rust)}
 .globe{width:100%;max-width:510px;display:block}
 .art-caption{font-size:12px;color:var(--muted);letter-spacing:.015em;margin-top:18px}
 .how{border-block:1px solid var(--line);background:#ede9df}
-.how-inner{padding-block:50px 56px;display:grid;grid-template-columns:.85fr 1.4fr;align-items:center;gap:40px}
+.how-inner{padding-block:60px;display:grid;grid-template-columns:.85fr 1.4fr;align-items:start;gap:40px}
 h2{font-size:clamp(32px,3.6vw,50px);margin:10px 0 14px}
-.features{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:34px 24px}
 .features article{display:flex;gap:14px;align-items:flex-start}
+.step-number{width:44px;height:44px;flex:none;background:#f8dfd0;color:var(--rust);border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:700}
 .icon{width:48px;height:48px;flex:none;color:var(--rust);background:#f8dfd0;border-radius:12px;display:grid;place-items:center}
 .icon svg{width:32px;height:32px}
 h3{font-size:23px;line-height:1.2;letter-spacing:-.035em}

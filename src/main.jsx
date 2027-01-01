@@ -117,10 +117,12 @@ function App() {
       </section>
       <section className="how" id="how">
         <div className="shell how-inner">
-          <div className="section-intro"><span className="eyebrow">How it works</span><h2>Two spaces to move forward.</h2></div>
+          <div className="section-intro"><span className="eyebrow">How it works</span><h2>Make progress together.</h2></div>
           <div className="features">
-            <article><div className="icon"><Icon name="meet"/></div><div><h3>Motion Wall</h3><p>Share daily progress, see what others are working toward and celebrate consistency.</p></div></article>
-            <article><div className="icon"><Icon name="ask"/></div><div><h3>Chat</h3><p>Talk with other members and encourage each other along the way.</p></div></article>
+            <article><span className="step-number">01</span><div><h3>Set your goal</h3><p>Tell the community what you’re working toward.</p></div></article>
+            <article><span className="step-number">02</span><div><h3>Share a daily step</h3><p>Post a small or big piece of progress on the Motion Wall.</p></div></article>
+            <article><span className="step-number">03</span><div><h3>Move with others</h3><p>See member updates and talk in community Chat.</p></div></article>
+            <article><span className="step-number">04</span><div><h3>See your consistency</h3><p>Follow your streak and opt in to the Motion List after three days.</p></div></article>
           </div>
         </div>
       </section>
