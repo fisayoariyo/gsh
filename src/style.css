@@ -28,6 +28,7 @@ nav a:hover,.text-link:hover{color:var(--rust)}
 h1,h2,h3,p{margin:0}
 h1,h2{font-family:Montserrat,Arial,sans-serif;font-style:italic;font-weight:900;letter-spacing:-.055em;line-height:1.03}
 h1{font-size:clamp(44px,5.4vw,78px);margin:23px 0 22px;max-width:700px}
+h1 em{color:var(--rust)}
 .hero-copy>p{color:var(--muted);font-size:clamp(17px,1.55vw,21px);max-width:510px}
 .hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:30px}
 .text-link{border-bottom:1px solid var(--line);padding:6px 0}
@@ -56,6 +57,9 @@ h3{font-size:23px;line-height:1.2;letter-spacing:-.035em}
 footer{border-top:1px solid var(--line)}
 .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:26px;color:var(--muted);font-size:13px}
 footer .logo{width:112px}
+.social-links{display:flex;gap:18px;align-items:center}
+.social-links a{font-weight:700;text-decoration:none;padding:8px 0}
+.social-links a:hover{color:var(--rust);text-decoration:underline}
 dialog{border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:min(460px,calc(100% - 28px));max-height:90dvh;padding:0}
 dialog::backdrop{background:#1119}
 .dialog-inner{padding:28px;position:relative}

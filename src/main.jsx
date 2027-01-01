@@ -93,7 +93,7 @@ function App() {
       <section className="hero shell">
         <div className="hero-copy">
           <div className="eyebrow"><span className="dash"/> A free global community</div>
-          <h1>Someone has been where you’re going.</h1>
+          <h1>A <em>moving</em> man will surely meet his <em>luck</em>.</h1>
           <p>Meet people a few steps ahead. Ask the questions you’re stuck on and share what you’ve learned along the way.</p>
           <div className="hero-actions"><button className="button" onClick={() => open()}>Join the free community <span aria-hidden="true">↗</span></button>
             <a className="text-link" href="#how">How it works <span aria-hidden="true">↓</span></a></div>
@@ -123,7 +123,14 @@ function App() {
         </div>
       </section>
     </main>
-    <footer><div className="shell footer-inner"><Logo/><span>Luck finds the ones who keep moving.</span><small>© {new Date().getFullYear()} Motion</small></div></footer>
+    <footer><div className="shell footer-inner"><Logo/>
+      <span>A <em>moving</em> man will surely meet his <em>luck</em>.</span>
+      <div className="social-links" aria-label="Motion social media">
+        <a href="https://www.instagram.com/gshmotion/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://x.com/gshmotion" target="_blank" rel="noopener noreferrer">X</a>
+      </div>
+      <small>© {new Date().getFullYear()} Motion</small>
+    </div></footer>
     <Signup dialog={dialog} setDialog={setDialog} intent={intent} prompt={prompt}/>
   </>;
 }
