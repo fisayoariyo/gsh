@@ -17,6 +17,8 @@ test('production page and signup endpoints', async () => {
     await new Promise((resolve,reject) => {child.stdout.once('data',resolve);child.once('error',reject);child.once('exit',code => reject(new Error('Server exited '+code)));});
     const base = 'http://127.0.0.1:'+port;
     assert.equal((await fetch(base)).status,200);
+    assert.equal((await fetch(base+'/founding')).status,200);
+    assert.equal((await fetch(base+'/founding/')).status,200);
     assert.equal(typeof (await (await fetch(base+'/api/community')).json()).prompt,'string');
     const post = (path,data) => fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
     assert.equal((await post('/api/join',{name:'Test',email:'test@example.com',country:'Test',role:'member',consent:true})).status,200);

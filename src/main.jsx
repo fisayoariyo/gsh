@@ -6,7 +6,7 @@ import './style.css';
 const initialPrompt = 'What are you working towards this month?';
 
 function Logo() {
-  return <a className="logo" href="#top" aria-label="Motion home"><img src="/motion-logo.png" alt="Motion · Keep moving"/></a>;
+  return <a className="logo" href="/" aria-label="Motion home"><img src="/motion-logo.png" alt="Motion · Keep moving"/></a>;
 }
 
 function Icon({name}) {
@@ -72,6 +72,10 @@ function Signup({dialog, setDialog, intent, prompt}) {
 }
 
 function App() {
+  const isFounding = window.location.pathname.replace(/\/$/, '') === '/founding';
+  useEffect(() => {
+    document.title = isFounding ? 'Founding community | Motion' : 'Motion — A free community for your journey';
+  }, [isFounding]);
   const [dialog, setDialog] = useState(false);
   const [intent, setIntent] = useState('join');
   const [posts, setPosts] = useState([]);
@@ -85,18 +89,19 @@ function App() {
   return <>
     <header id="top">
       <div className="nav shell"><Logo/>
-        <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#founding">Founding community</a></nav>
+        <nav aria-label="Main navigation"><a href="/#how">How it works</a><a href="/founding" aria-current={isFounding ? 'page' : undefined}>Founding community</a></nav>
         <button className="button nav-button" onClick={() => open()}>Join Motion <span aria-hidden="true">↗</span></button>
       </div>
     </header>
     <main>
+      {!isFounding && <>
       <section className="hero shell">
         <div className="hero-copy">
           <div className="eyebrow"><span className="dash"/> A free global community</div>
           <h1>A <em>moving</em> man will surely meet his <em>luck</em>.</h1>
           <p>Meet people a few steps ahead. Ask the questions you’re stuck on and share what you’ve learned along the way.</p>
           <div className="hero-actions"><button className="button" onClick={() => open()}>Join the free community <span aria-hidden="true">↗</span></button>
-            <a className="text-link" href="#how">How it works <span aria-hidden="true">↓</span></a></div>
+          </div>
           <div className="free-note"><span className="dot"/> Free to join. Free forever.</div>
         </div>
         <div className="hero-art"><Globe/><span className="art-caption">Different places. Shared journeys.</span></div>
@@ -110,18 +115,27 @@ function App() {
           </div>
         </div>
       </section>
-      <section className="founding shell" id="founding">
+      </>}
+      {isFounding && <>
+      <section className="founding-intro shell">
+        <span className="eyebrow"><span className="dash"/> Free forever</span>
+        <h1>Founding community.</h1>
+        <p>Help shape Motion while we build the app. Join the founding list or share what you’re working on.</p>
+        <button className="button" onClick={() => open()}>Join the free community <span aria-hidden="true">↗</span></button>
+      </section>
+      <section className="founding shell">
         <div><span className="eyebrow">Founding community</span><h2>Start the conversation.</h2>
           <p>While we build the app, join the founding list and share your answer to our community question.</p>
           <button className="button outline" onClick={() => open('answer')}>Answer the question <span aria-hidden="true">↗</span></button>
         </div>
         <div className="prompt-card">
           <span className="eyebrow">Community question</span><h3>{prompt}</h3>
-          <p>It could be a business, a new skill, a creative project or something personal.</p>
+          <p>Share your experience in your own words. Answers are reviewed before publication.</p>
           {posts.length > 0 && <ul className="answers">{posts.map(p => <li key={p.id}><strong>{p.name}</strong><p>{p.answer}</p></li>)}</ul>}
           {boardError && <small>Community answers are temporarily unavailable.</small>}
         </div>
       </section>
+      </>}
     </main>
     <footer><div className="shell footer-inner"><Logo/>
       <span>A <em>moving</em> man will surely meet his <em>luck</em>.</span>
@@ -129,6 +143,7 @@ function App() {
         <a href="https://www.instagram.com/gshmotion/" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a href="https://x.com/gshmotion" target="_blank" rel="noopener noreferrer">X</a>
       </div>
+      <div className="footer-contact"><a href="/founding">Founding community</a><a href="mailto:motiongsh@gmail.com">Email us</a></div>
       <small>© {new Date().getFullYear()} Motion</small>
     </div></footer>
     <Signup dialog={dialog} setDialog={setDialog} intent={intent} prompt={prompt}/>

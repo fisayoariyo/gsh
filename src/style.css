@@ -47,6 +47,8 @@ h2{font-size:clamp(32px,3.6vw,50px);margin:10px 0 14px}
 h3{font-size:23px;line-height:1.2;letter-spacing:-.035em}
 .features p,.founding p,.prompt-card p{color:var(--muted);font-size:15px;margin-top:8px}
 .founding{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(30px,7vw,100px);padding-block:78px}
+.founding-intro{padding-block:clamp(44px,7vw,90px) 0}
+.founding-intro p{color:var(--muted);font-size:19px;max-width:570px;margin-bottom:24px}
 .founding>div:first-child>p{max-width:460px;font-size:17px}
 .outline{background:transparent;border:1px solid var(--ink);margin-top:22px}
 .outline:hover{background:#e7e2d7}
@@ -60,6 +62,8 @@ footer .logo{width:112px}
 .social-links{display:flex;gap:18px;align-items:center}
 .social-links a{font-weight:700;text-decoration:none;padding:8px 0}
 .social-links a:hover{color:var(--rust);text-decoration:underline}
+.footer-contact{display:flex;gap:16px;flex-wrap:wrap}
+.footer-contact a:hover,nav a[aria-current="page"]{color:var(--rust)}
 dialog{border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:min(460px,calc(100% - 28px));max-height:90dvh;padding:0}
 dialog::backdrop{background:#1119}
 .dialog-inner{padding:28px;position:relative}

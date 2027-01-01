@@ -2,6 +2,8 @@
 
 Motion is a free community for people pursuing their goals and mentors who have been a few steps ahead. This repository contains the launch landing page and founding-community signup.
 
+The home page introduces Meet and Ask. The founding community page is at `/founding` and shows the current community question and approved responses. Contact is available through the footer.
+
 ## Run locally
 
 Install Node.js 22.13 or newer, then run:
