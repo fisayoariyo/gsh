@@ -1,0 +1,130 @@
+import React, {useEffect, useRef, useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import Globe from './Globe';
+import './style.css';
+
+const initialPrompt = 'What are you working towards this month?';
+
+function Logo() {
+  return <a className="logo" href="#top" aria-label="Motion home"><img src="/motion-logo.png" alt="Motion · Keep moving"/></a>;
+}
+
+function Icon({name}) {
+  return <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {name === 'meet' ? <><circle cx="17" cy="15" r="6"/><circle cx="33" cy="20" r="5"/><path d="M5 36c0-8 5-12 12-12s12 4 12 12M28 29c7-3 15 1 15 8"/></> :
+    <><path d="M8 9h32v23H23l-9 7v-7H8z"/><path d="M19 17c0-5 12-5 12 1 0 4-7 4-7 9"/><path d="M24 29h.1"/></>}
+  </svg>;
+}
+
+function Signup({dialog, setDialog, intent, prompt}) {
+  const ref = useRef(null);
+  const [status, setStatus] = useState('idle');
+  const [error, setError] = useState('');
+  const [role, setRole] = useState('member');
+  useEffect(() => {
+    if (dialog && !ref.current.open) ref.current.showModal();
+    if (!dialog && ref.current.open) ref.current.close();
+  }, [dialog]);
+  async function submit(e) {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    setStatus('loading'); setError('');
+    try {
+      const response = await fetch(intent === 'answer' ? '/api/answers' : '/api/join', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({
+        name: form.get('name'), email: form.get('email'), country: form.get('country'),
+        role, answer: form.get('answer') || '', consent: form.get('consent') === 'on'
+      })});
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Could not save your signup.');
+      setStatus('success');
+    } catch (err) {setError(err.message); setStatus('idle');}
+  }
+  function close() {setDialog(false); setStatus('idle'); setError(''); setRole('member');}
+  return <dialog ref={ref} onCancel={close} onClick={e => {if(e.target === ref.current) close();}}>
+    <div className="dialog-inner">
+      <button className="close" type="button" onClick={close} aria-label="Close signup">×</button>
+      {status === 'success' ? <div className="success">
+        <span className="eyebrow">Founding community</span>
+        <h2>{intent === 'answer' ? 'Answer received.' : 'You’re on the list.'}</h2>
+        <p>{intent === 'answer' ? 'Your answer is waiting for review before it appears on the community page.' : 'Your signup has been saved. We’ll use your email to share Motion launch updates.'}</p>
+        <button className="button" onClick={close}>Done</button>
+      </div> : <>
+        <span className="eyebrow">Free forever</span>
+        <h2>{intent === 'answer' ? 'Share your answer.' : 'Join Motion.'}</h2>
+        <p>{intent === 'answer' ? 'Add your voice to this week’s community question.' : 'Join the founding list and hear when the community opens.'}</p>
+        <form onSubmit={submit}>
+          <label>First name<input name="name" autoComplete="given-name" required maxLength="60"/></label>
+          {intent !== 'answer' && <>
+          <label>Email address<input name="email" type="email" autoComplete="email" required maxLength="254"/></label>
+          <label>Country<input name="country" autoComplete="country-name" required maxLength="80"/></label>
+          <label>I’m here to<select value={role} onChange={e => setRole(e.target.value)}>
+            <option value="member">Pursue my goals</option><option value="mentor">Share my experience as a mentor</option><option value="both">Do both</option>
+          </select></label></>}
+          {intent === 'answer' && <label>{prompt}<textarea name="answer" maxLength="600" required rows="3"/>
+            <small>Your answer will be reviewed before it is shared publicly with your first name.</small></label>}
+          <label className="consent"><input type="checkbox" name="consent" required/> <span>{intent === 'answer' ? 'I agree to share my first name and answer publicly after review.' : 'I agree to receive Motion launch updates by email.'}</span></label>
+          {error && <p role="alert" className="error">{error}</p>}
+          <button className="button" disabled={status === 'loading'}>{status === 'loading' ? 'Saving…' : intent === 'answer' ? 'Send answer for review' : 'Join the free community'}</button>
+        </form>
+      </>}
+    </div>
+  </dialog>;
+}
+
+function App() {
+  const [dialog, setDialog] = useState(false);
+  const [intent, setIntent] = useState('join');
+  const [posts, setPosts] = useState([]);
+  const [prompt, setPrompt] = useState(initialPrompt);
+  const [boardError, setBoardError] = useState(false);
+  useEffect(() => {
+    fetch('/api/community').then(r => {if (!r.ok) throw new Error(); return r.json();})
+      .then(data => {setPosts(data.posts); setPrompt(data.prompt);}).catch(() => setBoardError(true));
+  }, []);
+  function open(kind = 'join') {setIntent(kind); setDialog(true);}
+  return <>
+    <header id="top">
+      <div className="nav shell"><Logo/>
+        <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#founding">Founding community</a></nav>
+        <button className="button nav-button" onClick={() => open()}>Join Motion <span aria-hidden="true">↗</span></button>
+      </div>
+    </header>
+    <main>
+      <section className="hero shell">
+        <div className="hero-copy">
+          <div className="eyebrow"><span className="dash"/> A free global community</div>
+          <h1>Someone has been where you’re going.</h1>
+          <p>Meet people a few steps ahead. Ask the questions you’re stuck on and share what you’ve learned along the way.</p>
+          <div className="hero-actions"><button className="button" onClick={() => open()}>Join the free community <span aria-hidden="true">↗</span></button>
+            <a className="text-link" href="#how">How it works <span aria-hidden="true">↓</span></a></div>
+          <div className="free-note"><span className="dot"/> Free to join. Free forever.</div>
+        </div>
+        <div className="hero-art"><Globe/><span className="art-caption">Different places. Shared journeys.</span></div>
+      </section>
+      <section className="how" id="how">
+        <div className="shell how-inner">
+          <div className="section-intro"><span className="eyebrow">How it works</span><h2>Two ways to move forward.</h2></div>
+          <div className="features">
+            <article><div className="icon"><Icon name="meet"/></div><div><h3>Meet</h3><p>Find members and mentors who understand your goals and have experience to share.</p></div></article>
+            <article><div className="icon"><Icon name="ask"/></div><div><h3>Ask</h3><p>Share a specific challenge and learn from people who have worked through it.</p></div></article>
+          </div>
+        </div>
+      </section>
+      <section className="founding shell" id="founding">
+        <div><span className="eyebrow">Founding community</span><h2>Start the conversation.</h2>
+          <p>While we build the app, join the founding list and share your answer to our community question.</p>
+          <button className="button outline" onClick={() => open('answer')}>Answer the question <span aria-hidden="true">↗</span></button>
+        </div>
+        <div className="prompt-card">
+          <span className="eyebrow">Community question</span><h3>{prompt}</h3>
+          <p>It could be a business, a new skill, a creative project or something personal.</p>
+          {posts.length > 0 && <ul className="answers">{posts.map(p => <li key={p.id}><strong>{p.name}</strong><p>{p.answer}</p></li>)}</ul>}
+          {boardError && <small>Community answers are temporarily unavailable.</small>}
+        </div>
+      </section>
+    </main>
+    <footer><div className="shell footer-inner"><Logo/><span>Luck finds the ones who keep moving.</span><small>© {new Date().getFullYear()} Motion</small></div></footer>
+    <Signup dialog={dialog} setDialog={setDialog} intent={intent} prompt={prompt}/>
+  </>;
+}
+createRoot(document.getElementById('root')).render(<App/>);
