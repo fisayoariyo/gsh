@@ -6,7 +6,7 @@ import './style.css';
 const initialPrompt = 'What are you working towards this month?';
 
 function Logo() {
-  return <a className="logo" href="/" aria-label="Motion home"><img src="/motion-logo.png" alt="Motion · Keep moving"/></a>;
+  return <a className="logo" href="/" aria-label="Motion home"><img src="/motion-logo-transparent.png" alt="Motion · Keep moving"/></a>;
 }
 
 function Icon({name}) {
@@ -160,3 +160,4 @@ function App() {
   </>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
+
