@@ -147,14 +147,16 @@ function App() {
       </section>
       </>}
     </main>
-    <footer><div className="shell footer-inner"><Logo/>
-      <span>A <em>moving</em> man will surely meet his <em>luck</em>.</span>
-      <div className="social-links" aria-label="Motion social media">
-        <a href="https://www.instagram.com/gshmotion/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://x.com/gshmotion" target="_blank" rel="noopener noreferrer">X</a>
+    <footer><div className="shell footer-inner">
+      <div className="footer-brand"><Logo/><span>A <em>moving</em> man will surely meet his <em>luck</em>.</span></div>
+      <div className="footer-links">
+        <div className="footer-contact"><a href="/community">Community</a><a href="/founding">Founding community</a><a href="mailto:motiongsh@gmail.com">Email us</a></div>
+        <div className="social-links" aria-label="Motion social media">
+          <a href="https://www.instagram.com/gshmotion/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://x.com/gshmotion" target="_blank" rel="noopener noreferrer">X</a>
+        </div>
       </div>
-      <div className="footer-contact"><a href="/community">Community</a><a href="/founding">Founding community</a><a href="mailto:motiongsh@gmail.com">Email us</a></div>
-      <small>© {new Date().getFullYear()} Motion</small>
+      <small className="footer-copy">© {new Date().getFullYear()} Motion</small>
     </div></footer>
     <Signup dialog={dialog} setDialog={setDialog} intent={intent} prompt={prompt}/>
   </>;

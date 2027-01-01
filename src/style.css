@@ -57,12 +57,16 @@ h3{font-size:23px;line-height:1.2;letter-spacing:-.035em}
 .answers{list-style:none;padding:0;margin:20px 0 0}
 .answers li{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line)}
-.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:26px;color:var(--muted);font-size:13px}
+.footer-inner{display:grid;grid-template-columns:minmax(200px,1fr) auto;column-gap:40px;row-gap:28px;align-items:start;padding-block:34px;color:var(--muted);font-size:13px}
+.footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.footer-brand span{max-width:290px}
+.footer-links{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.footer-copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px}
 footer .logo{width:112px}
 .social-links{display:flex;gap:18px;align-items:center}
 .social-links a{font-weight:700;text-decoration:none;padding:8px 0}
 .social-links a:hover{color:var(--rust);text-decoration:underline}
-.footer-contact{display:flex;gap:16px;flex-wrap:wrap}
+.footer-contact{display:flex;gap:22px;flex-wrap:wrap}
 .footer-contact a:hover,nav a[aria-current="page"]{color:var(--rust)}
 dialog{border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:min(460px,calc(100% - 28px));max-height:90dvh;padding:0}
 dialog::backdrop{background:#1119}
@@ -98,7 +102,10 @@ small{font-weight:400;color:var(--muted)}
  .features,.founding{grid-template-columns:1fr}
  .features{gap:20px}
  .prompt-card{padding:22px}
- .footer-inner{align-items:flex-start}
+ .footer-inner{grid-template-columns:1fr;row-gap:24px}
+ .footer-links{align-items:flex-start;gap:12px}
+ .footer-contact{gap:8px 20px}
+ .footer-copy{grid-column:1}
  .dialog-inner{padding:22px}
 }
 .hero-art{background:transparent;border-radius:0;min-height:455px}
