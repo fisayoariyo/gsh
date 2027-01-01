@@ -12,7 +12,7 @@ ENV PORT=3000
 ENV MOTION_DB=/app/data/motion.sqlite
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/dist ./dist
-COPY --from=build --chown=node:node /app/package.json /app/server.mjs /app/store.mjs ./
+COPY --from=build --chown=node:node /app/package.json /app/server.mjs /app/store.mjs /app/community.mjs ./
 COPY --from=build --chown=node:node /app/scripts ./scripts
 RUN mkdir -p /app/data && chown node:node /app/data
 USER node

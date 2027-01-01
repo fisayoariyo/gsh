@@ -31,6 +31,18 @@ Use HTTPS on your host. If a reverse proxy changes the request host, set `PUBLIC
 
 GitHub stores the source code. Hosting the running service requires a Node host with persistent storage. This project does not provision a hosting account or send email.
 
+## Vercel
+
+The Vite build and the `/founding` route are configured in `vercel.json`. Vercel uses the functions in `api/` for signups and answers. Those functions need a Supabase project for persistent storage.
+
+1. Run `supabase/schema.sql` in your Supabase project's SQL editor.
+2. In the Vercel project settings, add `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` as server environment variables. Keep the service role key secret. Never put it in a variable beginning with `VITE_`.
+3. Redeploy the project. Check `/founding` and submit a test signup.
+
+Review pending answers in the Supabase table editor and set `approved` to true for answers you want to publish. The local `npm run review` command works with SQLite only. Keep the database restricted to your team.
+
+Until the database is configured, the Vercel signup and answer endpoints return an unavailable message. The page can still load. Email delivery remains a separate integration.
+
 ## Checks
 
 Run `npm test` for validation and moderation tests. Run `npm run build` to check the production frontend build.
