@@ -99,7 +99,7 @@ function App() {
       <section className="hero shell">
         <div className="hero-copy">
           <div className="eyebrow"><span className="dash"/> A free global community</div>
-          <h1>A <em>moving</em> man will surely meet his <em>luck</em>.</h1>
+          <h1>Someone has been where you’re going.</h1>
           <p>Share the steps you take toward your goals and talk with a community moving alongside you.</p>
           <div className="hero-actions"><button className="button" onClick={() => open()}>Join the free community <span aria-hidden="true">↗</span></button>
           </div>
