@@ -1,6 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import MotionFigure from './MotionFigure';
 import Community from './Community';
 import './style.css';
 
@@ -106,7 +105,15 @@ function App() {
           </div>
           <div className="free-note"><span className="dot"/> Free to join. Free forever.</div>
         </div>
-        <div className="hero-art"><MotionFigure/><span className="art-caption">Every step counts.</span></div>
+        <div className="hero-art">
+          <div className="hero-preview" aria-label="Illustrative preview of Motion Wall and Chat">
+            <div className="preview-card preview-back"><small>MOTION WALL · TODAY</small><strong>Day 14 of reading.</strong><span>One chapter at a time.</span></div>
+            <div className="preview-card preview-mid"><small>MOTION WALL · TODAY</small><strong>45 minutes on the road.</strong><span>Showing up counts.</span></div>
+            <div className="preview-card preview-front"><small>MOTION WALL · DAILY UPDATE</small><strong>Shipped the next version.</strong><span>A small step toward launch.</span><b>● 3 day streak</b></div>
+            <div className="preview-chat"><small>CHAT</small><span>That is progress. Keep going ↗</span></div>
+          </div>
+          <span className="art-caption">Illustrative member activity</span>
+        </div>
       </section>
       <section className="how" id="how">
         <div className="shell how-inner">
