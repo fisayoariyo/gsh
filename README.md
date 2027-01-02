@@ -51,7 +51,7 @@ Run `npm test` for validation and moderation tests. Run `npm run build` to check
 
 The community at `/community` has two spaces, Wall and Chat. Members sign in by email, complete a profile with their goal, and share one daily update. The Wall includes a personal calendar, streak milestones and an opt-in Motion List for members with at least three consecutive days of updates. The list is alphabetical. Chat is a shared member conversation and refreshes every 15 seconds. Check-in dates use UTC.
 
-When Supabase is not configured, `/community` shows an interactive front-end prototype. It includes labelled sample Wall posts and Chat messages, reactions, topic filters, a profile suggestion box, a personal streak and a ranked Motion List. Prototype changes live in the current browser session only and disappear on refresh. The live Supabase version below is an earlier shell and does not yet support the prototype's reactions, topics, ranking or emails.
+When Supabase is not configured, `/community` shows an interactive front-end prototype. Guests can read the sample Wall and Chat. A clearly labelled preview login unlocks posting, reactions, Chat messages, the profile, progress and its suggestion box. The preview login does not verify email or create an account. The entered email stays in browser memory and is not sent or saved. Prototype changes disappear on refresh. The live Supabase version below is an earlier shell and does not yet support the prototype's reactions, topics, ranking or emails.
 
 ### Set up member sign-in
 
