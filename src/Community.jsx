@@ -1,5 +1,6 @@
 import React, {useEffect, useMemo, useState} from 'react';
 import {createClient} from '@supabase/supabase-js';
+import PrototypeCommunity from './PrototypeCommunity';
 
 const url = import.meta.env.VITE_SUPABASE_URL;
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -32,7 +33,7 @@ function Calendar({days}) {
     </div>
   </div>;
 }
-export default function Community() {
+function LiveCommunity() {
   const [user,setUser]=useState(null), [ready,setReady]=useState(false);
   const [tab,setTab]=useState('wall'), [profile,setProfile]=useState(null);
   const [wall,setWall]=useState([]), [chat,setChat]=useState([]), [list,setList]=useState([]);
@@ -155,4 +156,7 @@ export default function Community() {
     </>}
     {notice && <p className="notice" role="status">{notice}</p>}
   </div>;
+}
+export default function Community() {
+  return db ? <LiveCommunity/> : <PrototypeCommunity/>;
 }
