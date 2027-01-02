@@ -43,6 +43,7 @@ h2{font-size:clamp(32px,3.6vw,50px);margin:10px 0 14px}
 .features{display:grid;grid-template-columns:1fr 1fr;gap:34px 24px}
 .features article{display:flex;gap:14px;align-items:flex-start}
 .step-number{width:44px;height:44px;flex:none;background:#f8dfd0;color:var(--rust);border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:700}
+.step-number svg{width:27px;height:27px}
 .section-intro p{color:var(--muted);max-width:420px}
 .icon{width:48px;height:48px;flex:none;color:var(--rust);background:#f8dfd0;border-radius:12px;display:grid;place-items:center}
 .icon svg{width:32px;height:32px}

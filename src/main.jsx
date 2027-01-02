@@ -16,6 +16,16 @@ function Icon({name}) {
   </svg>;
 }
 
+function StepIcon({name}) {
+  const paths = {
+    meet: <><circle cx="13" cy="13" r="3"/><circle cx="23" cy="13" r="3"/><path d="M6 26c0-4 3-7 7-7s7 3 7 7M18 20c4-2 9 1 9 6"/></>,
+    ask: <><path d="M7 7h22v18H17l-6 4v-4H7z"/><path d="M14 14c0-4 8-4 8 0 0 3-4 3-4 6M18 23h.01"/></>,
+    track: <><circle cx="18" cy="18" r="11"/><path d="m12 18 4 4 8-9"/></>,
+    pass: <><path d="M7 24h10c5 0 8-3 8-8V9"/><path d="m19 15 6-6 6 6"/></>,
+  };
+  return <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
+}
+
 function Signup({dialog, setDialog, intent, prompt}) {
   const ref = useRef(null);
   const [status, setStatus] = useState('idle');
@@ -119,10 +129,10 @@ function App() {
         <div className="shell how-inner">
           <div className="section-intro"><span className="eyebrow">What we’re building</span><h2>Move forward together.</h2><p>Everyone is working toward something: a business, a skill, a better life. Motion is a place to learn from people who have been where you’re going, share your progress and help the next person along.</p></div>
           <div className="features">
-            <article><span className="step-number">01</span><div><h3>Meet</h3><p>Find people a few steps ahead of you, by goal, field and city.</p></div></article>
-            <article><span className="step-number">02</span><div><h3>Ask</h3><p>Share the challenge you’re stuck on and hear from people who have faced it.</p></div></article>
-            <article><span className="step-number">03</span><div><h3>Track</h3><p>Write down your goal, daily steps and setbacks on the Motion Wall. See how far you’ve come.</p></div></article>
-            <article><span className="step-number">04</span><div><h3>Pass it on</h3><p>When you’ve learned something, help the next person with their question.</p></div></article>
+            <article><span className="step-number"><StepIcon name="meet"/></span><div><h3>Meet</h3><p>Find people a few steps ahead of you, by goal, field and city.</p></div></article>
+            <article><span className="step-number"><StepIcon name="ask"/></span><div><h3>Ask</h3><p>Share the challenge you’re stuck on and hear from people who have faced it.</p></div></article>
+            <article><span className="step-number"><StepIcon name="track"/></span><div><h3>Track</h3><p>Write down your goal, daily steps and setbacks on the Motion Wall. See how far you’ve come.</p></div></article>
+            <article><span className="step-number"><StepIcon name="pass"/></span><div><h3>Pass it on</h3><p>When you’ve learned something, help the next person with their question.</p></div></article>
           </div>
         </div>
       </section>
